@@ -1,0 +1,33 @@
+import { motion } from 'framer-motion';
+
+function ProjectCard({ judul, deskripsi, linkLive, linkGithub, gambar }) {
+  return (
+    <motion.div 
+      className="project-card"
+      initial={{ opacity: 0, y: 50 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.2 }}
+      transition={{ duration: 0.5, ease: "easeOut" }}
+      whileHover={{ y: -8, boxShadow: "0px 20px 40px rgba(6, 182, 212, 0.15)" }}
+    >
+      <div 
+        className="project-image" 
+        style={{ backgroundImage: `url(${gambar})` }}
+      ></div>
+      
+      <div className="project-body">
+        <h3>{judul}</h3>
+        <p>{deskripsi}</p>
+        <div className="project-tags">
+          <span>HTML</span><span>CSS</span><span>JS</span>
+        </div>
+        <div className="project-links">
+          <a href={linkLive} target="_blank" rel="noreferrer">Live Demo ↗</a>
+          <a href={linkGithub} target="_blank" rel="noreferrer">GitHub ↗</a>
+        </div>
+      </div>
+    </motion.div>
+  );
+}
+
+export default ProjectCard;
