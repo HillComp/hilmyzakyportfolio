@@ -25,7 +25,7 @@ function Services() {
   return (
     <section className="services" id="services">
       <div className="section-container">
-        <h2><span className="accent">06.</span> What I Can Do For You</h2>
+        <h2><span className="accent">04.</span> What I Can Do For You</h2>
         <p className="section-desc">Need a website for your business or project? I'm here to help.</p>
         
         <div className="services-grid">

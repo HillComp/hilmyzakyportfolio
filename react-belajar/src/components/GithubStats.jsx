@@ -58,7 +58,7 @@ function GithubStats() {
   if (error || !stats) return (
     <section className="github-section" style={{ textAlign: 'center' }}>
       <div className="section-container">
-        <h2><span className="accent">04.</span> GitHub Activity</h2>
+        <h2><span className="accent">03.</span> GitHub Activity</h2>
         <p className="section-desc">Live data directly from my GitHub profile.</p>
         <p style={{ color: 'var(--text-muted)', marginTop: '20px' }}>
           GitHub stats are unavailable right now. Please try again later.
@@ -71,7 +71,7 @@ function GithubStats() {
     <section className="github-section" ref={sectionRef}>
       <div className="section-container">
         
-        <h2><span className="accent">04.</span> GitHub Activity</h2>
+        <h2><span className="accent">03.</span> GitHub Activity</h2>
         {/* 2. Deskripsi diubah */}
         <p className="section-desc">Live data directly from my GitHub profile.</p>
         

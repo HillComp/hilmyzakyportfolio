@@ -1,16 +1,64 @@
-# React + Vite
+# Hilmy Zaky — Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Personal portfolio website for **Hilmy Zaky**, a student developer building modern, animated web interfaces from scratch.
 
-Currently, two official plugins are available:
+> Built with React, Vite, React Router, Framer Motion, and hand-written CSS.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+---
 
-## React Compiler
+## Tech Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **React 19** + **Vite 8** — fast dev server & optimized builds
+- **React Router 7** — client-side routing (SPA)
+- **Framer Motion** — page transitions, scroll progress, magnetic buttons, micro-interactions
+- **Vanilla CSS** — custom properties, bento grid, dark theme with cyan accent
+- **Netlify** — hosting + Forms for the contact section
 
-## Expanding the ESLint configuration
+## Features
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- Animated preloader with progress counter
+- Custom cursor (desktop only, with resize handling)
+- Scroll progress bar
+- Hero section with magnetic buttons
+- Infinite marquee
+- Skills bento grid
+- Live GitHub stats (with graceful error fallback)
+- Project gallery with search & category filter
+- Journey timeline
+- Contact form via Netlify Forms
+- **Playground** — Habit Tracker with `localStorage` persistence
+
+## Getting Started
+
+```bash
+npm install
+npm run dev      # start dev server
+npm run build    # production build
+npm run preview  # preview the build
+npm run lint     # run ESLint
+```
+
+## Project Structure
+
+```
+src/
+├── components/   # Reusable UI pieces (Navbar, Hero, ProjectCard, ...)
+├── data/         # Static data (projects list)
+├── pages/        # Route-level pages (Home, Projects, Journey, Contact, HabitTracker)
+├── App.jsx       # Routes + layout shell
+└── main.jsx      # Entry point
+```
+
+## Routes
+
+| Path | Page |
+|------|------|
+| `/` | Home |
+| `/projects` | Selected Projects |
+| `/journey` | My Journey |
+| `/contact` | Let's Connect |
+| `/playground` | Habit Tracker |
+
+---
+
+© 2026 Hilmy Zaky. Built with React & Framer Motion.

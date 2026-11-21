@@ -29,7 +29,7 @@ function Projects() {
             viewport={{ once: true }}
             transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
           >
-            <span className="accent">03.</span> Selected Projects
+            <span className="accent">06.</span> Selected Projects
           </motion.h2>
         </div>
         <p className="section-desc">A few projects I've built so far.</p>

@@ -46,7 +46,7 @@ function Learning() {
   return (
     <section className="learning" id="learning">
       <div className="section-container">
-        <h2><span className="accent">07.</span> What I'm Learning</h2>
+        <h2><span className="accent">05.</span> What I'm Learning</h2>
 <p className="section-desc">As I'm still constantly learning, here's what I'm exploring right now.</p>
 
         
