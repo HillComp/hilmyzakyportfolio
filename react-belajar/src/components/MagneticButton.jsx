@@ -1,5 +1,8 @@
 import { useRef, useState } from 'react';
 import { motion } from 'framer-motion';
+import { Link } from 'react-router-dom';
+
+const MotionLink = motion(Link);
 
 function MagneticButton({ children, className, href, target }) {
   const ref = useRef(null);
@@ -16,11 +19,11 @@ function MagneticButton({ children, className, href, target }) {
   const reset = () => setPosition({ x: 0, y: 0 });
 
   return (
-    <motion.a
-      href={href}
+    <MotionLink
+      to={href}
       target={target}
       ref={ref}
-      className={className} // INI YANG BIKIN TAILWIND NYAMBUNG
+      className={className}
       onMouseMove={handleMouse}
       onMouseLeave={reset}
       animate={{ x: position.x, y: position.y }}
@@ -28,7 +31,7 @@ function MagneticButton({ children, className, href, target }) {
       style={{ display: 'inline-block' }} 
     >
       {children}
-    </motion.a>
+    </MotionLink>
   );
 }
 

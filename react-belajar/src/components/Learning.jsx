@@ -46,29 +46,32 @@ function Learning() {
   return (
     <section className="learning" id="learning">
       <div className="section-container">
-        <h2><span className="accent">05.</span> Yang Sedang Dipelajari</h2>
-        <p className="section-desc">Karena gua masih terus belajar, ini yang lagi gua eksplor.</p>
+        <h2><span className="accent">07.</span> What I'm Learning</h2>
+<p className="section-desc">As I'm still constantly learning, here's what I'm exploring right now.</p>
+
         
         <div className="learning-grid">
           <LearningCard 
-            icon="⚛️" 
-            title="React & Framer Motion" 
-            desc="Membangun antarmuka modern dengan komponen dinamis dan animasi super mulus." 
-          />
-          <LearningCard 
-            icon="🎨" 
-            title="Tailwind CSS" 
-            desc="Styling framework masa kini yang bikin proses desain jadi 10x lebih cepat." 
-          />
-          <LearningCard 
-            icon="🎯" 
-            title="Target 6 Bulan" 
-            desc="Bikin 3 project baru pakai React dan mulai ngerjain freelance." 
-          />
+  icon="REACT" 
+  title="React & Framer Motion" 
+  desc="Building modern interfaces with dynamic components and super smooth animations." 
+/>
+<LearningCard 
+  icon="CSS" 
+  title="Vanilla CSS & Animations" 
+  desc="Writing clean, scalable styles by hand and layering in smooth motion with Framer Motion." 
+/>
+<LearningCard 
+  icon="GOAL" 
+  title="6-Month Target" 
+  desc="Build 3 new React projects and start taking on freelance clients." 
+/>
+
         </div>
       </div>
     </section>
   );
 }
+
 
 export default Learning;

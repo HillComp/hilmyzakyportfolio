@@ -4,25 +4,28 @@ function GithubStats() {
   const [stats, setStats] = useState(null);
   const [loading, setLoading] = useState(true);
 
-  // State untuk animasi angka
   const [repoCount, setRepoCount] = useState(0);
   const [followerCount, setFollowerCount] = useState(0);
+  const [error, setError] = useState(false);
   const sectionRef = useRef(null);
 
   useEffect(() => {
     fetch('https://api.github.com/users/HillComp')
-      .then(response => response.json())
+      .then(response => {
+        if (!response.ok) throw new Error(`GitHub API responded with ${response.status}`);
+        return response.json();
+      })
       .then(data => {
         setStats(data);
         setLoading(false);
       })
       .catch(error => {
         console.error("Error:", error);
+        setError(true);
         setLoading(false);
       });
   }, []);
 
-  // Fungsi animasi counter
   useEffect(() => {
     if (!stats) return;
 
@@ -39,7 +42,6 @@ function GithubStats() {
       window.requestAnimationFrame(step);
     };
 
-    // Panggil animasi pas section-nya kelihatan
     const observer = new IntersectionObserver((entries) => {
       if (entries[0].isIntersecting) {
         animateValue(0, stats.public_repos, 1500, setRepoCount);
@@ -51,21 +53,28 @@ function GithubStats() {
     if (sectionRef.current) observer.observe(sectionRef.current);
   }, [stats]);
 
-  if (loading) return <p style={{ textAlign: 'center', color: 'var(--accent)', padding: '100px 0' }}>Menarik data dari GitHub...</p>;
-  if (!stats) return null;
-
-  // ... kode sebelumnya ...
+  // 1. Teks loading diubah
+  if (loading) return <p style={{ textAlign: 'center', color: 'var(--accent)', padding: '100px 0' }}>Fetching data from GitHub...</p>;
+  if (error || !stats) return (
+    <section className="github-section" style={{ textAlign: 'center' }}>
+      <div className="section-container">
+        <h2><span className="accent">04.</span> GitHub Activity</h2>
+        <p className="section-desc">Live data directly from my GitHub profile.</p>
+        <p style={{ color: 'var(--text-muted)', marginTop: '20px' }}>
+          GitHub stats are unavailable right now. Please try again later.
+        </p>
+      </div>
+    </section>
+  );
 
   return (
     <section className="github-section" ref={sectionRef}>
-      {/* HAPUS 'text-center' DARI SINI */}
       <div className="section-container">
         
-        {/* Judul jadi rata kiri otomatis */}
-        <h2><span className="accent">03.</span> GitHub Activity</h2>
-        <p className="section-desc">Data live langsung dari server GitHub.</p>
+        <h2><span className="accent">04.</span> GitHub Activity</h2>
+        {/* 2. Deskripsi diubah */}
+        <p className="section-desc">Live data directly from my GitHub profile.</p>
         
-        {/* Grid statistik tetap ke tengah */}
         <div className="stats-grid">
           <div className="stat-card">
             <h3>{repoCount}</h3>
@@ -79,12 +88,11 @@ function GithubStats() {
             <h3>{stats.following}</h3>
             <p>Following</p>
           </div>
-        </div>
-        
-        {/* Bungkus tombol biar tetep ke tengah */}
+        </div>        
         <div style={{ display: 'flex', justifyContent: 'center', marginTop: '40px' }}>
           <a href={stats.html_url} target="_blank" rel="noreferrer" className="btn btn-secondary">
-            Kunjungi Profil GitHub Gua
+            {/* 3. Teks tombol diubah */}
+            Visit My GitHub Profile
           </a>
         </div>
 

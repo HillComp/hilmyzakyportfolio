@@ -9,6 +9,7 @@ function ContactForm() {
 
     const formData = new FormData(e.target);
     const data = new URLSearchParams(formData);
+    data.append("form-name", "contact"); // Wajib buat Netlify Forms
 
     // Simulasi kalau lagi dites di localhost
     if (window.location.hostname === "localhost") {
@@ -32,7 +33,7 @@ function ContactForm() {
       } else {
         setStatus("error");
       }
-    } catch (error) {
+    } catch {
       setStatus("error");
     }
   };
@@ -46,30 +47,26 @@ function ContactForm() {
         </p>
 
         <div className="form-group">
-          <label htmlFor="name">Nama Lengkap</label>
-          <input type="text" id="name" name="name" required placeholder="Siapa nama lo?" />
+          <label htmlFor="name">Full Name</label>
+          <input id="name" name="name" type="text" placeholder="What's your name?" required />
         </div>
 
         <div className="form-group">
-          <label htmlFor="email">Email</label>
-          <input type="email" id="email" name="email" required placeholder="email@contoh.com" />
+          <label htmlFor="email">Email Address</label>
+          <input id="email" name="email" type="email" placeholder="email@example.com" required />
         </div>
 
         <div className="form-group">
-          <label htmlFor="message">Pesan / Project</label>
-          <textarea id="message" name="message" rows="5" required placeholder="Ceritain project atau ide lo di sini..."></textarea>
+          <label htmlFor="message">Message / Project Details</label>
+          <textarea id="message" name="message" placeholder="Tell me about your project or idea..." required></textarea>
         </div>
 
         <button type="submit" className="btn btn-primary" disabled={status === "submitting"}>
-          {status === "submitting" ? "Mengirim..." : "Kirim Pesan 🚀"}
+          {status === "submitting" ? "Mengirim..." : "Send Message 🚀"}
         </button>
 
-        {status === "success" && (
-          <p className="form-alert success">Pesan lo udah masuk! Gua bakal bales secepatnya.</p>
-        )}
-        {status === "error" && (
-          <p className="form-alert error">Waduh, ada error. Coba lagi atau hubungi WA gua aja.</p>
-        )}
+        {status === "success" && <p className="form-alert success">Your message has been sent! I'll get back to you soon.</p>}
+{status === "error" && <p className="form-alert error">Oops, something went wrong. Please try again or contact me via WhatsApp.</p>}
       </form>
     </div>
   );

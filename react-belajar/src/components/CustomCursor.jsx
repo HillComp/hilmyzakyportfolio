@@ -3,21 +3,26 @@ import { motion } from 'framer-motion';
 
 function CustomCursor() {
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
+  const [isDesktop, setIsDesktop] = useState(() => window.innerWidth >= 768);
 
   useEffect(() => {
     const updateMousePosition = (e) => {
       setMousePosition({ x: e.clientX, y: e.clientY });
     };
 
+    const updateIsDesktop = () => setIsDesktop(window.innerWidth >= 768);
+
     window.addEventListener('mousemove', updateMousePosition);
+    window.addEventListener('resize', updateIsDesktop);
 
     return () => {
       window.removeEventListener('mousemove', updateMousePosition);
+      window.removeEventListener('resize', updateIsDesktop);
     };
   }, []);
 
   // Cuma munculin kursor custom di layar desktop (bukan HP)
-  if (window.innerWidth < 768) return null;
+  if (!isDesktop) return null;
 
   return (
     <motion.div

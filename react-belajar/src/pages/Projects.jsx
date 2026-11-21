@@ -29,25 +29,25 @@ function Projects() {
             viewport={{ once: true }}
             transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
           >
-            <span className="accent">03.</span> Project Terpilih
+            <span className="accent">03.</span> Selected Projects
           </motion.h2>
         </div>
-        <p className="section-desc">Beberapa project yang udah gua kerjain sejauh ini.</p>
+        <p className="section-desc">A few projects I've built so far.</p>
         
         {/* UI SEARCH & FILTER */}
         <div className="project-controls">
           <input 
             type="text" 
-            placeholder="Cari project..." 
+           placeholder="Search projects..." 
             className="search-input"
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)} // Update state tiap ngetik
           />
           
           <div className="filter-buttons">
-            <button className={filter === "all" ? "active" : ""} onClick={() => setFilter("all")}>Semua</button>
-            <button className={filter === "frontend" ? "active" : ""} onClick={() => setFilter("frontend")}>Frontend</button>
-            <button className={filter === "react" ? "active" : ""} onClick={() => setFilter("react")}>React</button>
+            <button className={filter === "all" ? "active" : ""} onClick={() => setFilter("all")}>All</button>
+<button className={filter === "frontend" ? "active" : ""} onClick={() => setFilter("frontend")}>Frontend</button>
+<button className={filter === "react" ? "active" : ""} onClick={() => setFilter("react")}>React</button>
           </div>
         </div>
 
@@ -67,8 +67,8 @@ function Projects() {
           ) : (
             // Kalau projectnya gak ada (search gak ketemu)
             <p style={{ color: 'var(--text-muted)', gridColumn: '1 / -1', textAlign: 'center', padding: '40px' }}>
-              Project gak ditemukan. Coba kata kunci lain.
-            </p>
+  No projects found. Try another keyword.
+</p>
           )}
         </div>
 

@@ -1,25 +1,40 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="id">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>react-belajar</title>
-    <!-- Hapus link font yang lama, ganti dengan ini -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Plus+Jakarta+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- Judul Website -->
+    <title>Hilmy Zaky | Student Developer</title>
+    
+    <!-- Favicon (Ikon di Tab Browser) -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90' fill='%2306b6d4' font-family='sans-serif' font-weight='bold'>HZ</text></svg>">
+    
+    <!-- Google Fonts: Playfair Display (Heading) & Space Grotesk (Body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- Open Graph (Preview pas di-share ke Sosmed/WA) -->
+    <meta property="og:title" content="Hilmy Zaky | Student Developer">
+    <!-- Ubah bagian meta description & og:description -->
+<meta property="og:description" content="Modern website portfolio and web development services. Built with React & Framer Motion.">
+    <meta property="og:image" content="https://hilmyzakyportfolio.netlify.app/images/portfolio.png">
+    <meta property="og:url" content="https://hilmyzakyportfolio.netlify.app/">
+    <meta name="twitter:card" content="summary_large_image">
   </head>
   <body>
-      <!-- Form siluman buat Netlify -->
-  <form name="contact" netlify netlify-honeypot="bot-field" hidden>
-    <input type="text" name="name" />
-    <input type="email" name="email" />
-    <textarea name="message"></textarea>
-  </form>
-  
-  <div id="root"></div>
+    <!-- FORM SILUMAN NETLIFY (JANGAN DIHAPUS) -->
+    <form name="contact" netlify netlify-honeypot="bot-field" hidden>
+      <input type="text" name="name" />
+      <input type="email" name="email" />
+      <textarea name="message"></textarea>
+    </form>
+
+    <!-- Tempat React Berjalan -->
     <div id="root"></div>
+    
+    <!-- Script Utama -->
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
