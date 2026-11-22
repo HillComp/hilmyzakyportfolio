@@ -62,6 +62,7 @@ function Projects() {
                 linkLive={project.linkLive} 
                 linkGithub={project.linkGithub} 
                 gambar={project.gambar} 
+                tags={project.tags} 
               />
             ))
           ) : (

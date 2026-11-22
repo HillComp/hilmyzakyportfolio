@@ -6,7 +6,8 @@ export const dataProject = [
     category: "frontend", 
     linkLive: "https://kopi-nusantara-web.netlify.app", 
     linkGithub: "https://github.com/HillComp/kopi-website",
-    gambar: "/images/kopi-nusantara.png" // Nanti ganti ke .png ya
+    gambar: "/images/kopi-nusantara.png",
+    tags: ["HTML", "CSS", "JS"]
   },
   { 
     id: 2, 
@@ -15,7 +16,8 @@ export const dataProject = [
     category: "frontend",
     linkLive: "https://dapur-co-web.netlify.app", 
     linkGithub: "https://github.com/HillComp/dapur-co",
-    gambar: "/images/dapur-co.png"
+    gambar: "/images/dapur-co.png",
+    tags: ["HTML", "CSS", "JS"]
   },
   { 
     id: 3, 
@@ -24,7 +26,8 @@ export const dataProject = [
     category: "react", 
     linkLive: "https://hilmyzakyportfolio.netlify.app", 
     linkGithub: "https://github.com/HillComp/portfolio",
-    gambar: "/images/portfolio.png"
+    gambar: "/images/portfolio.png",
+    tags: ["React", "Framer Motion", "CSS"]
   },
   { 
     id: 4, 
@@ -33,6 +36,7 @@ export const dataProject = [
     category: "react", 
     linkLive: "https://hilmyzakyportfolio.netlify.app/playground", 
     linkGithub: "https://github.com/HillComp/portfolio", // Karena masih satu repo
-    gambar: "/images/habit-tracker.png" // Nanti lo screenshot sendiri ya
+    gambar: "/images/habit-tracker.png",
+    tags: ["React", "Hooks", "localStorage"]
   }
 ];

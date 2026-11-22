@@ -47,24 +47,24 @@ function Learning() {
     <section className="learning" id="learning">
       <div className="section-container">
         <h2><span className="accent">05.</span> What I'm Learning</h2>
-<p className="section-desc">As I'm still constantly learning, here's what I'm exploring right now.</p>
+<p className="section-desc">What I'm working on right now — in public, warts and all.</p>
 
         
         <div className="learning-grid">
           <LearningCard 
   icon="REACT" 
   title="React & Framer Motion" 
-  desc="Building modern interfaces with dynamic components and super smooth animations." 
+  desc="Building this portfolio route by route — state, routing, and animation I can actually explain, not just copy-paste." 
 />
 <LearningCard 
   icon="CSS" 
   title="Vanilla CSS & Animations" 
-  desc="Writing clean, scalable styles by hand and layering in smooth motion with Framer Motion." 
+  desc="Layouts and motion by hand. No framework between me and the browser — if something looks off, I know exactly which line to fix." 
 />
 <LearningCard 
   icon="GOAL" 
   title="6-Month Target" 
-  desc="Build 3 new React projects and start taking on freelance clients." 
+  desc="Ship three more React projects and start taking on freelance clients. No deadline drama — just steady progress I can point to." 
 />
 
         </div>

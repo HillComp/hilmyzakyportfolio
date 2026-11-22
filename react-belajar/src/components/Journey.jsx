@@ -1,17 +1,17 @@
 function Journey() {
   // Kumpulan data perjalanan lo
   const dataJourney = [
-  { id: 1, tanggal: "2026 - Present", judul: "Building Portfolio", deskripsi: "Building my personal website, learning Git, GitHub, and deploying to Netlify. Currently mastering React!" },
-  { id: 2, tanggal: "2026", judul: "Switched to Linux & Open Source", deskripsi: "Left Windows and started using Linux Mint as my primary OS for coding and exploring developer tools." },
-  { id: 3, tanggal: "2026", judul: "First Projects: Dapur Co & Kopi Nusantara", deskripsi: "Created a restaurant landing page and a coffee shop site. Learned to build interactive sliders and responsive designs." },
-  { id: 4, tanggal: "2025/2026", judul: "The Beginning", deskripsi: "Got curious about how websites work. Wrote my first lines of HTML and CSS, and fell in love with web development." }
+  { id: 1, tanggal: "2026 - Present", judul: "Building Portfolio", deskripsi: "Rebuilding this site in React and Framer Motion — every animation, every route, every small fix made on purpose. Learning Git the real way: branches, commits, and surviving my first merge conflict." },
+  { id: 2, tanggal: "2026", judul: "Switched to Linux & Open Source", deskripsi: "Went all-in on Linux Mint as my daily OS. Learned the terminal out of pure necessity — and honestly, never looked back." },
+  { id: 3, tanggal: "2026", judul: "First Projects: Dapur Co & Kopi Nusantara", deskripsi: "Shipped my first real projects: Dapur Co and Kopi Nusantara, a restaurant and a coffee shop landing page. Sliders, responsive layouts, and a client who wanted 'just one small change' — all worth it." },
+  { id: 4, tanggal: "2025", judul: "The Beginning", deskripsi: "Opened the browser dev tools for the first time, saw that the internet is just files, and wrote my first HTML page. Broke it immediately. Fixed it. That was the moment I knew this is what I want to do." }
 ];
 
   return (
     <section className="journey" id="journey">
       <div className="section-container">
         <h2><span className="accent">07.</span> My Journey</h2>
-<p className="section-desc">Small steps I take every day.</p>
+<p className="section-desc">Every step, in order — and I'm just getting started.</p>
         
         <div className="timeline">
           {/* Looping data journey di sini */}

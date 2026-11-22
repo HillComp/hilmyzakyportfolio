@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 
-function ProjectCard({ judul, deskripsi, linkLive, linkGithub, gambar }) {
+function ProjectCard({ judul, deskripsi, linkLive, linkGithub, gambar, tags }) {
   return (
     <motion.div 
       className="project-card"
@@ -19,7 +19,9 @@ function ProjectCard({ judul, deskripsi, linkLive, linkGithub, gambar }) {
         <h3>{judul}</h3>
         <p>{deskripsi}</p>
         <div className="project-tags">
-          <span>HTML</span><span>CSS</span><span>JS</span>
+          {tags.map((tag) => (
+            <span key={tag}>{tag}</span>
+          ))}
         </div>
         <div className="project-links">
           <a href={linkLive} target="_blank" rel="noreferrer">Live Demo ↗</a>

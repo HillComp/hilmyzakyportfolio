@@ -3,8 +3,8 @@ function Marquee() {
     <div className="marquee-container">
       <div className="marquee-content">
         {/* Kita ulang teksnya biar seamless (gak putus) */}
-        <span>FRONTEND DEVELOPER ✦ REACT JS ✦ UI/UX ENTHUSIAST ✦ FUTURE PM ✦ </span>
-        <span>FRONTEND DEVELOPER ✦ REACT JS ✦ UI/UX ENTHUSIAST ✦ FUTURE PM ✦ </span>
+        <span>STUDENT DEVELOPER / REACT &amp; FRAMER MOTION / VANILLA CSS / BUILDING IN PUBLIC / </span>
+        <span>STUDENT DEVELOPER / REACT &amp; FRAMER MOTION / VANILLA CSS / BUILDING IN PUBLIC / </span>
       </div>
     </div>
   );
