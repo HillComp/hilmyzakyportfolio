@@ -79,6 +79,64 @@ nav {
     color: var(--accent);
 }
 
+/* Hamburger (disembunyiin di desktop) */
+.hamburger {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 32px;
+    height: 32px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+}
+
+.hamburger span {
+    display: block;
+    width: 100%;
+    height: 2px;
+    background-color: var(--text-main);
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.hamburger.open span:nth-child(2) { opacity: 0; }
+.hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* Mobile dropdown menu */
+.mobile-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    background-color: rgba(15, 23, 42, 0.98);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    padding: 16px 5% 24px;
+    gap: 4px;
+}
+
+.mobile-menu a {
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--text-main);
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.mobile-menu a:last-child { border-bottom: none; }
+.mobile-menu a:hover { color: var(--accent); }
+
+/* Jaga-jaga: kalau menu kebuka lalu window di-resize ke desktop */
+@media (min-width: 769px) {
+    .mobile-menu { display: none; }
+}
+
 /* =========================================================
    HERO SECTION
    ========================================================= */
@@ -441,8 +499,9 @@ section h2 {
 }
 
 @media (max-width: 768px) {
-    nav { flex-direction: column; gap: 16px; padding: 16px 5%; text-align: center; }
-    .nav-links { margin-top: 10px; gap: 16px; flex-wrap: wrap; justify-content: center; }
+    nav { padding: 16px 5%; }
+    .desktop-links { display: none; }
+    .hamburger { display: flex; }
     .hero h1 { font-size: 3.5rem; }
     .skills-grid, .learning-grid, .projects-grid { grid-template-columns: 1fr; }
     .skill-card:nth-child(1), .skill-card:nth-child(4), .skill-card:nth-child(6) { grid-column: span 1; grid-row: span 1; }

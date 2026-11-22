@@ -11,10 +11,11 @@ function Preloader({ finishLoading }) {
         if (prev >= 100) {
           clearInterval(interval);
           // Kasih jeda dikit pas udah 100%, baru tutup preloader
-          setTimeout(finishLoading, 400); 
+          setTimeout(finishLoading, 200);
           return 100;
         }
-        return prev + Math.floor(Math.random() * 5) + 1; // Naik acak biar natural
+        // Increment lebih besar biar total ~1 detik, dan clamp biar nggak lewat 100
+        return Math.min(prev + Math.floor(Math.random() * 5) + 4, 100);
       });
     }, 40); // Kecepatan loading (40ms per increment)
 
