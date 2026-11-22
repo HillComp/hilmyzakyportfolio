@@ -166,6 +166,8 @@ nav {
     min-height: 100vh;
     display: flex;
     align-items: center;
+    justify-content: space-between;
+    gap: 48px;
     padding: 0 8%;
     position: relative;
     overflow: hidden;
@@ -202,6 +204,59 @@ nav {
     color: var(--text-muted);
     margin-bottom: 40px;
     max-width: 600px;
+}
+
+/* Kolom meta di kanan hero */
+.hero-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    min-width: 200px;
+    max-width: 240px;
+    z-index: 10;
+}
+
+.meta-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.meta-label,
+.meta-label-muted {
+    font-size: 11px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.meta-label { color: var(--accent); }
+.meta-label-muted { color: var(--text-muted); }
+
+.meta-value {
+    font-size: 14px;
+    color: var(--text-main);
+    font-weight: 500;
+}
+
+.meta-available {
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+}
+
+.meta-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: #4ade80;
+    box-shadow: 0 0 8px rgba(74, 222, 128, 0.6);
+    animation: pulse-dot 2s ease-in-out infinite;
+}
+
+@keyframes pulse-dot {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.6; transform: scale(0.85); }
 }
 
 .hero-buttons {
@@ -274,6 +329,29 @@ section h2 {
 .section-desc {
     color: var(--text-muted);
     margin-bottom: 40px;
+}
+
+/* =========================================================
+   ABOUT
+   ========================================================= */
+.about-text {
+    max-width: 65ch;
+    font-size: 17px;
+    line-height: 1.75;
+    color: var(--text-muted);
+}
+
+.about-text p {
+    margin-bottom: 1.25em;
+}
+
+.about-text p:first-child {
+    font-size: 1.15em;
+    color: var(--text-main);
+}
+
+.about-text p:last-child {
+    margin-bottom: 0;
 }
 
 /* =========================================================
@@ -520,10 +598,17 @@ section h2 {
     transform: translateY(-3px);
 }
 
+/* Tablet & laptop kecil: perkecil hero biar kolom meta muat */
+@media (max-width: 1200px) and (min-width: 769px) {
+    .hero h1 { font-size: clamp(3rem, 8vw, 6rem); }
+    .hero-meta { max-width: 180px; }
+}
+
 @media (max-width: 768px) {
     nav { padding: 16px 5%; }
     .desktop-links { display: none; }
     .hamburger { display: flex; }
+    .hero-meta { display: none; }
     .hero h1 { font-size: 3.5rem; }
     .skills-grid, .learning-grid, .projects-grid { grid-template-columns: 1fr; }
     .skill-card:nth-child(1), .skill-card:nth-child(4), .skill-card:nth-child(6) { grid-column: span 1; grid-row: span 1; }
