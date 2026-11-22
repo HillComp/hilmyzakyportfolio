@@ -13,6 +13,7 @@ function ScrollProgress() {
   return (
     <motion.div
       className="progress-bar"
+      aria-hidden="true"
       style={{ scaleX }} // Ngikutin persentase scroll
     />
   );

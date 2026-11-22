@@ -20,8 +20,9 @@ function Navbar() {
       <button
         className={`hamburger ${isOpen ? 'open' : ''}`}
         onClick={() => setIsOpen(!isOpen)}
-        aria-label="Toggle menu"
+        aria-label="Toggle navigation menu"
         aria-expanded={isOpen}
+        aria-controls="mobile-menu"
       >
         <span></span>
         <span></span>
@@ -37,6 +38,7 @@ function Navbar() {
       <AnimatePresence>
         {isOpen && (
           <motion.div
+            id="mobile-menu"
             className="mobile-menu"
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}

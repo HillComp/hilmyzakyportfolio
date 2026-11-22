@@ -27,6 +27,7 @@ function CustomCursor() {
   return (
     <motion.div
       className="custom-cursor"
+      aria-hidden="true"
       animate={{
         x: mousePosition.x - 16, // 16 itu setengah dari lebar kursor (32px)
         y: mousePosition.y - 16,

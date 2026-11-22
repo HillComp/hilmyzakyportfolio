@@ -71,6 +71,7 @@ function HabitTracker() {
         <form onSubmit={handleAddHabit} className="habit-form">
           <input 
             type="text" 
+            aria-label="New habit"
             placeholder="What do you want to learn today?" 
             value={inputValue}
             onChange={(e) => setInputValue(e.target.value)}
@@ -90,6 +91,7 @@ function HabitTracker() {
                   <div className="edit-mode">
                     <input 
                       type="text" 
+                      aria-label="Edit habit"
                       value={editValue} 
                       onChange={(e) => setEditValue(e.target.value)}
                       autoFocus
@@ -99,14 +101,26 @@ function HabitTracker() {
                   </div>
                 ) : (
                   <>
-                    <div className="habit-content" onClick={() => toggleHabit(habit.id)}>
-                      <div className="checkbox">{habit.completed ? '✓' : ''}</div>
+                    <div
+                      className="habit-content"
+                      role="checkbox"
+                      aria-checked={habit.completed}
+                      tabIndex={0}
+                      onClick={() => toggleHabit(habit.id)}
+                      onKeyDown={(e) => {
+                        if (e.key === ' ' || e.key === 'Enter') {
+                          e.preventDefault();
+                          toggleHabit(habit.id);
+                        }
+                      }}
+                    >
+                      <div className="checkbox" aria-hidden="true">{habit.completed ? '✓' : ''}</div>
                       <span>{habit.text}</span>
                     </div>
                     
                     <div className="habit-actions">
-                      <button onClick={() => startEdit(habit)} className="edit-btn">Edit</button>
-                      <button onClick={() => deleteHabit(habit.id)} className="delete-btn">Delete</button>
+                      <button onClick={() => startEdit(habit)} className="edit-btn" aria-label={`Edit ${habit.text}`}>Edit</button>
+                      <button onClick={() => deleteHabit(habit.id)} className="delete-btn" aria-label={`Delete ${habit.text}`}>Delete</button>
                     </div>
                   </>
                 )}

@@ -62,11 +62,13 @@ function ContactForm() {
         </div>
 
         <button type="submit" className="btn btn-primary" disabled={status === "submitting"}>
-          {status === "submitting" ? "Mengirim..." : "Send Message 🚀"}
+          {status === "submitting" ? "Mengirim..." : "Send Message"}
         </button>
 
-        {status === "success" && <p className="form-alert success">Your message has been sent! I'll get back to you soon.</p>}
-{status === "error" && <p className="form-alert error">Oops, something went wrong. Please try again or contact me via WhatsApp.</p>}
+        <div aria-live="polite" role="status">
+          {status === "success" && <p className="form-alert success">Your message has been sent! I'll get back to you soon.</p>}
+          {status === "error" && <p className="form-alert error" role="alert">Oops, something went wrong. Please try again or contact me via WhatsApp.</p>}
+        </div>
       </form>
     </div>
   );

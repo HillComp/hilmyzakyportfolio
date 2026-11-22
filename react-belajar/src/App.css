@@ -39,6 +39,28 @@ a {
 }
 
 /* =========================================================
+   SKIP LINK (aksesibilitas keyboard)
+   ========================================================= */
+.skip-link {
+    position: fixed;
+    top: -100px;
+    left: 16px;
+    z-index: 10000;
+    padding: 12px 20px;
+    background-color: var(--accent);
+    color: var(--bg-main);
+    font-weight: 600;
+    border-radius: 8px;
+    transition: top 0.2s ease;
+}
+
+.skip-link:focus {
+    top: 16px;
+    outline: 2px solid var(--text-main);
+    outline-offset: 2px;
+}
+
+/* =========================================================
    NAVBAR
    ========================================================= */
 nav {

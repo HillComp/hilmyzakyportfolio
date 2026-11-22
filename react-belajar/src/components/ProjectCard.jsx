@@ -13,6 +13,8 @@ function ProjectCard({ judul, deskripsi, linkLive, linkGithub, gambar, tags }) {
       <div 
         className="project-image" 
         style={{ backgroundImage: `url(${gambar})` }}
+        role="img"
+        aria-label={`Screenshot of ${judul}`}
       ></div>
       
       <div className="project-body">
@@ -24,8 +26,8 @@ function ProjectCard({ judul, deskripsi, linkLive, linkGithub, gambar, tags }) {
           ))}
         </div>
         <div className="project-links">
-          <a href={linkLive} target="_blank" rel="noreferrer">Live Demo ↗</a>
-          <a href={linkGithub} target="_blank" rel="noreferrer">GitHub ↗</a>
+          <a href={linkLive} target="_blank" rel="noreferrer" aria-label={`Live demo of ${judul} (opens in a new tab)`}>Live Demo ↗</a>
+          <a href={linkGithub} target="_blank" rel="noreferrer" aria-label={`GitHub repository for ${judul} (opens in a new tab)`}>GitHub ↗</a>
         </div>
       </div>
     </motion.div>

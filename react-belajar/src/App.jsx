@@ -34,12 +34,14 @@ useEffect(() => {
     const pageTitles = {
       "/": "Hilmy Zaky | Student Developer",
       "/projects": "Projects | Hilmy Zaky",
+      "/playground": "Playground | Hilmy Zaky",
       "/journey": "Journey | Hilmy Zaky",
       "/contact": "Contact | Hilmy Zaky"
     };
 
     // Ganti judul tab browser sesuai URL saat ini
-    document.title = pageTitles[location.pathname] || "Hilmy Zaky";
+    // Path yang nggak ada di map = 404 (ditangani route "*")
+    document.title = pageTitles[location.pathname] || "404 | Hilmy Zaky";
   }, [location.pathname]);
   // -------------------------
 
@@ -55,10 +57,15 @@ useEffect(() => {
         <>
           <ScrollProgress />
           <CustomCursor />
+          <a href="#main-content" className="skip-link">
+            Skip to content
+          </a>
           <Navbar />
           
           <AnimatePresence mode="wait">
             <motion.div
+              id="main-content"
+              tabIndex={-1}
               key={location.pathname} 
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
