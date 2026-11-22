@@ -410,6 +410,18 @@ section h2 {
     border-color: var(--accent);
 }
 
+.skill-icon {
+    display: flex;
+    color: var(--text-muted);
+    margin-bottom: 16px;
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.skill-card:hover .skill-icon {
+    color: var(--accent);
+    transform: translateY(-2px);
+}
+
 .skill-card h3 {
     font-family: var(--font-heading);
     font-size: 18px;
@@ -610,6 +622,8 @@ section h2 {
     .hamburger { display: flex; }
     .hero-meta { display: none; }
     .hero h1 { font-size: 3.5rem; }
+    .stats-strip { grid-template-columns: 1fr; }
+    .stat-item + .stat-item { border-left: none; border-top: 1px solid var(--border); }
     .skills-grid, .learning-grid, .projects-grid { grid-template-columns: 1fr; }
     .skill-card:nth-child(1), .skill-card:nth-child(4), .skill-card:nth-child(6) { grid-column: span 1; grid-row: span 1; }
     .timeline::before { left: 10px; }
@@ -632,39 +646,48 @@ footer {
     padding: 80px 8%;
 }
 
-.stats-grid {
+.stats-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    margin: 40px 0;
+}
+
+.stat-item {
+    padding: 32px 16px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.stat-item + .stat-item {
+    border-left: 1px solid var(--border);
+}
+
+.stat-item h3 {
+    font-family: var(--font-heading);
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    font-weight: 900;
+    line-height: 1;
+    color: var(--accent);
+    margin: 0;
+}
+
+.stat-item p {
+    font-size: 11px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--text-muted);
+    margin: 0;
+}
+
+.github-cta {
     display: flex;
     justify-content: center;
-    gap: 24px;
-    flex-wrap: wrap;
     margin-top: 40px;
-}
-
-.stat-card {
-    background-color: var(--bg-main);
-    padding: 30px;
-    border-radius: 12px;
-    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
-    min-width: 200px;
-    transition: transform 0.3s ease;
-}
-
-.stat-card:hover {
-    transform: translateY(-5px);
-}
-
-.stat-card h3 {
-    font-family: var(--font-heading);
-    font-size: 48px;
-    color: var(--accent);
-    margin-bottom: 8px;
-}
-
-.stat-card p {
-    color: var(--text-muted);
-    font-size: 14px;
-    text-transform: uppercase;
-    letter-spacing: 1px;
 }
 
 /* PROJECT CONTROLS (SEARCH & FILTER) */

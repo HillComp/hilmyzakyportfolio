@@ -75,21 +75,22 @@ function GithubStats() {
         {/* 2. Deskripsi diubah */}
         <p className="section-desc">Live data directly from my GitHub profile.</p>
         
-        <div className="stats-grid">
-          <div className="stat-card">
+        <div className="stats-strip">
+          <div className="stat-item">
             <h3>{repoCount}</h3>
             <p>Public Repos</p>
           </div>
-          <div className="stat-card">
+          <div className="stat-item">
             <h3>{followerCount}</h3>
             <p>Followers</p>
           </div>
-          <div className="stat-card">
+          <div className="stat-item">
             <h3>{stats.following}</h3>
             <p>Following</p>
           </div>
-        </div>        
-        <div style={{ display: 'flex', justifyContent: 'center', marginTop: '40px' }}>
+        </div>
+
+        <div className="github-cta">
           <a href={stats.html_url} target="_blank" rel="noreferrer" className="btn btn-secondary">
             {/* 3. Teks tombol diubah */}
             Visit My GitHub Profile
