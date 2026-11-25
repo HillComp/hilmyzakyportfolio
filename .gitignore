@@ -1,0 +1,30 @@
+# Tool config (jangan masuk repo)
+.snapgent/
+
+# Project terpisah — punya repo Git sendiri
+# (dikelola di folder masing-masing, bukan di repo Projects ini)
+dapur-co/
+portfolio/
+kopi-website/
+
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+build/
+
+# OS & editor
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
+.idea/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Environment
+.env
+.env.local
