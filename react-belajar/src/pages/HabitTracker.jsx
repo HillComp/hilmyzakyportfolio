@@ -3,7 +3,22 @@ import { useState, useEffect } from 'react';
 function HabitTracker() {
   const [habits, setHabits] = useState(() => {
     const saved = localStorage.getItem('my-habits');
-    return saved ? JSON.parse(saved) : [];
+    let parsedHabits = saved ? JSON.parse(saved) : [];
+
+    // --- LOGIKA RESET HARIAN ---
+    const today = new Date().toISOString().split('T')[0]; // Format: YYYY-MM-DD
+    const lastOpened = localStorage.getItem('my-habits-last-date');
+
+    if (lastOpened && lastOpened !== today) {
+      // Kalau beda hari, reset semua centang
+      parsedHabits = parsedHabits.map(habit => ({ ...habit, completed: false }));
+      localStorage.setItem('my-habits', JSON.stringify(parsedHabits));
+    }
+
+    // Simpan tanggal hari ini sebagai 'last opened'
+    localStorage.setItem('my-habits-last-date', today);
+
+    return parsedHabits;
   });
 
   const [inputValue, setInputValue] = useState("");
