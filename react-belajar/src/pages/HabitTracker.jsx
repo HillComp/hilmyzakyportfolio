@@ -32,15 +32,55 @@ function HabitTracker() {
   const handleAddHabit = (e) => {
     e.preventDefault();
     if (inputValue.trim() === "") return;
-    const newHabit = { id: Date.now(), text: inputValue, completed: false };
+    const newHabit = { 
+      id: Date.now(), 
+      text: inputValue, 
+      completed: false,
+      streak: 0,
+      lastCompletedDate: null
+    };
     setHabits([...habits, newHabit]);
     setInputValue("");
   };
 
   const toggleHabit = (id) => {
-    setHabits(habits.map(habit => 
-      habit.id === id ? { ...habit, completed: !habit.completed } : habit
-    ));
+    const today = new Date().toISOString().split('T')[0];
+    const yesterday = new Date(new Date(today).getTime() - 86400000).toISOString().split('T')[0];
+
+    setHabits(habits.map(habit => {
+      if (habit.id !== id) return habit;
+
+      // Kalau user mau UNCHECK habit
+      if (habit.completed) {
+        // Sesuai PRD: uncheck hanya membatalkan status, streak tidak dikurangi otomatis (untuk menghindari eksploitasi)
+        return { ...habit, completed: false };
+      }
+
+      // Kalau user mau CHECK habit
+      let newStreak = habit.streak || 0;
+      const lastDate = habit.lastCompletedDate;
+
+      if (!lastDate) {
+        // Skenario 1: Baru pertama kali
+        newStreak = 1;
+      } else if (lastDate === today) {
+        // Skenario 2: Udah nyentang hari ini (tidak mungkin kejadian di sini, tapi jaga-jaga)
+        // Biarkan streak tetap sama (no-op)
+      } else if (lastDate === yesterday) {
+        // Skenario 3: Lanjut kemarin
+        newStreak = habit.streak + 1;
+      } else {
+        // Skenario 4: Bolong (lebih dari 1 hari lalu)
+        newStreak = 1;
+      }
+
+      return { 
+        ...habit, 
+        completed: true, 
+        streak: newStreak, 
+        lastCompletedDate: today 
+      };
+    }));
   };
 
   const deleteHabit = (id) => {
@@ -134,6 +174,10 @@ function HabitTracker() {
                     </div>
                     
                     <div className="habit-actions">
+                      <div className={`streak-indicator ${(habit.streak || 0) > 0 ? 'active' : ''}`} title={`${habit.streak || 0} day streak`}>
+                        <span className="streak-number">{habit.streak || 0}</span>
+                        <span className="streak-label">days</span>
+                      </div>
                       <button onClick={() => startEdit(habit)} className="edit-btn" aria-label={`Edit ${habit.text}`}>Edit</button>
                       <button onClick={() => deleteHabit(habit.id)} className="delete-btn" aria-label={`Delete ${habit.text}`}>Delete</button>
                     </div>

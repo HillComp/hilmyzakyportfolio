@@ -926,6 +926,40 @@ footer {
     align-items: center;
 }
 
+/* Streak Counter Indicator */
+.streak-indicator {
+    display: flex;
+    align-items: baseline;
+    gap: 4px;
+    background-color: var(--bg-main);
+    padding: 4px 10px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    transition: border-color 0.3s ease, background-color 0.3s ease;
+}
+
+/* Highlight kalau streak aktif (lebih dari 0) */
+.streak-indicator.active {
+    border-color: rgba(6, 182, 212, 0.3);
+    background-color: rgba(6, 182, 212, 0.05);
+}
+
+.streak-number {
+    font-family: var(--font-heading);
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--accent);
+    line-height: 1;
+}
+
+.streak-label {
+    font-size: 10px;
+    font-weight: 500;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
 .edit-btn {
     background: none;
     border: none;
