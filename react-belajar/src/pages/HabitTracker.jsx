@@ -1,4 +1,6 @@
 import { useState, useEffect } from 'react';
+import HabitForm from '../components/HabitForm';
+import HabitItem from '../components/HabitItem';
 
 function HabitTracker() {
   const [habits, setHabits] = useState(() => {
@@ -123,16 +125,11 @@ function HabitTracker() {
         </div>
 
         {/* FORM INPUT */}
-        <form onSubmit={handleAddHabit} className="habit-form">
-          <input 
-            type="text" 
-            aria-label="New habit"
-            placeholder="What do you want to learn today?" 
-            value={inputValue}
-            onChange={(e) => setInputValue(e.target.value)}
-          />
-          <button type="submit" className="btn btn-primary">Add</button>
-        </form>
+        <HabitForm 
+          inputValue={inputValue} 
+          setInputValue={setInputValue} 
+          onSubmit={handleAddHabit} 
+        />
 
         {/* LIST HABITS */}
         <div className="habit-list">
@@ -140,50 +137,18 @@ function HabitTracker() {
             <p style={{ textAlign: 'center', color: 'var(--text-muted)' }}>No habits yet. Let's start!</p>
           ) : (
             habits.map(habit => (
-              <div key={habit.id} className={`habit-item ${habit.completed ? 'done' : ''}`}>
-                
-                {editId === habit.id ? (
-                  <div className="edit-mode">
-                    <input 
-                      type="text" 
-                      aria-label="Edit habit"
-                      value={editValue} 
-                      onChange={(e) => setEditValue(e.target.value)}
-                      autoFocus
-                    />
-                    <button onClick={() => saveEdit(habit.id)} className="save-btn">Save</button>
-                    <button onClick={() => setEditId(null)} className="cancel-btn">Cancel</button>
-                  </div>
-                ) : (
-                  <>
-                    <div
-                      className="habit-content"
-                      role="checkbox"
-                      aria-checked={habit.completed}
-                      tabIndex={0}
-                      onClick={() => toggleHabit(habit.id)}
-                      onKeyDown={(e) => {
-                        if (e.key === ' ' || e.key === 'Enter') {
-                          e.preventDefault();
-                          toggleHabit(habit.id);
-                        }
-                      }}
-                    >
-                      <div className="checkbox" aria-hidden="true">{habit.completed ? '✓' : ''}</div>
-                      <span>{habit.text}</span>
-                    </div>
-                    
-                    <div className="habit-actions">
-                      <div className={`streak-indicator ${(habit.streak || 0) > 0 ? 'active' : ''}`} title={`${habit.streak || 0} day streak`}>
-                        <span className="streak-number">{habit.streak || 0}</span>
-                        <span className="streak-label">days</span>
-                      </div>
-                      <button onClick={() => startEdit(habit)} className="edit-btn" aria-label={`Edit ${habit.text}`}>Edit</button>
-                      <button onClick={() => deleteHabit(habit.id)} className="delete-btn" aria-label={`Delete ${habit.text}`}>Delete</button>
-                    </div>
-                  </>
-                )}
-              </div>
+              <HabitItem 
+                key={habit.id}
+                habit={habit}
+                isEditing={editId === habit.id}
+                editValue={editValue}
+                setEditValue={setEditValue}
+                onToggle={toggleHabit}
+                onEditStart={startEdit}
+                onEditSave={saveEdit}
+                onEditCancel={() => setEditId(null)}
+                onDelete={deleteHabit}
+              />
             ))
           )}
         </div>
