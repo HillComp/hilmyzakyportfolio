@@ -1,12 +1,19 @@
 import { useState, useEffect, useRef } from 'react';
 
+// Data cadangan kalau API GitHub kena limit
+const FALLBACK_STATS = {
+  public_repos: 4, // Sesuaikan dengan jumlah repo lo saat ini (kopi, dapur, portfolio lama, portfolio baru)
+  followers: 0,
+  following: 1,
+  html_url: 'https://github.com/HillComp'
+};
+
 function GithubStats() {
   const [stats, setStats] = useState(null);
   const [loading, setLoading] = useState(true);
 
   const [repoCount, setRepoCount] = useState(0);
   const [followerCount, setFollowerCount] = useState(0);
-  const [error, setError] = useState(false);
   const sectionRef = useRef(null);
 
   useEffect(() => {
@@ -16,12 +23,14 @@ function GithubStats() {
         return response.json();
       })
       .then(data => {
-        setStats(data);
+        // Kalau API sukses tapi datanya aneh (0 repo), pakai fallback
+        setStats(data.public_repos > 0 ? data : FALLBACK_STATS);
         setLoading(false);
       })
       .catch(error => {
-        console.error("Error:", error);
-        setError(true);
+        console.error("GitHub API Error, using fallback:", error);
+        // Kalau API gagal total, pakai fallback
+        setStats(FALLBACK_STATS);
         setLoading(false);
       });
   }, []);
@@ -44,8 +53,8 @@ function GithubStats() {
 
     const observer = new IntersectionObserver((entries) => {
       if (entries[0].isIntersecting) {
-        animateValue(0, stats.public_repos, 1500, setRepoCount);
-        animateValue(0, stats.followers, 1500, setFollowerCount);
+        animateValue(0, stats.public_repos || 0, 1500, setRepoCount);
+        animateValue(0, stats.followers || 0, 1500, setFollowerCount);
         observer.disconnect();
       }
     }, { threshold: 0.5 });
@@ -53,26 +62,16 @@ function GithubStats() {
     if (sectionRef.current) observer.observe(sectionRef.current);
   }, [stats]);
 
-  // 1. Teks loading diubah
   if (loading) return <p style={{ textAlign: 'center', color: 'var(--accent)', padding: '100px 0' }}>Fetching data from GitHub...</p>;
-  if (error || !stats) return (
-    <section className="github-section" style={{ textAlign: 'center' }}>
-      <div className="section-container">
-        <h2><span className="accent">03.</span> GitHub Activity</h2>
-        <p className="section-desc">Live data directly from my GitHub profile.</p>
-        <p style={{ color: 'var(--text-muted)', marginTop: '20px' }}>
-          GitHub stats are unavailable right now. Please try again later.
-        </p>
-      </div>
-    </section>
-  );
+  
+  // Karena kita udah punya fallback, error state nggak akan pernah kepanggil
+  if (!stats) return null;
 
   return (
     <section className="github-section" ref={sectionRef}>
       <div className="section-container">
         
         <h2><span className="accent">03.</span> GitHub Activity</h2>
-        {/* 2. Deskripsi diubah */}
         <p className="section-desc">Live data directly from my GitHub profile.</p>
         
         <div className="stats-strip">
@@ -92,7 +91,6 @@ function GithubStats() {
 
         <div className="github-cta">
           <a href={stats.html_url} target="_blank" rel="noreferrer" className="btn btn-secondary">
-            {/* 3. Teks tombol diubah */}
             Visit My GitHub Profile
           </a>
         </div>
