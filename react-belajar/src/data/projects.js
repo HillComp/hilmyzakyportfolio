@@ -2,7 +2,7 @@ export const dataProject = [
   { 
     id: 1, 
     judul: "Kopi Nusantara", 
-    deskripsi: "Coffee shop landing page with an interactive slider.",
+    deskripsi: "Coffee shop landing page featuring a draggable infinite slider, sticky blur navbar, and scroll-reveal animations.",
     category: "frontend", 
     linkLive: "https://coffeenusantara.netlify.app/", 
     linkGithub: "https://github.com/HillComp/kopi-website",
@@ -12,7 +12,7 @@ export const dataProject = [
   { 
     id: 2, 
     judul: "Dapur Co.", 
-    deskripsi: "Restaurant landing page with an automated Daily Special feature.",
+    deskripsi: "Restaurant landing page with an automated Daily Special, a WhatsApp reservation form, and a lightbox gallery.",
     category: "frontend",
     linkLive: "https://dapurco.netlify.app/", 
     linkGithub: "https://github.com/HillComp/dapur-co",
@@ -32,7 +32,7 @@ export const dataProject = [
   { 
     id: 4, 
     judul: "Habit Tracker App", 
-    deskripsi: "Interactive daily habit tracker using local storage for data persistence.",
+    deskripsi: "Interactive habit tracker with a per-habit streak counter, daily auto-reset logic, and local storage persistence.",
     category: "react", 
     linkLive: "/playground", 
     linkGithub: "https://github.com/HillComp/hilmyzakyportfolio", // Karena masih satu repo
